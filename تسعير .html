@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>العتيق للبرمجيات - النسخة الكاملة 2026</title>
+    <style>
+        :root { --p: #1a252f; --b: #f2f5f8; --accent: #e67e22; --green: #2ecc71; }
+        body { font-family: sans-serif; background: var(--b); padding: 10px; margin: 0; user-select: none; display: none; }
+        .c { max-width: 450px; margin: auto; background: white; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); border: 1px solid #ddd; }
+        .top-contact { text-align: center; background: var(--p); color: white; padding: 10px; border-radius: 12px; margin-bottom: 15px; font-weight: bold; }
+        .top-contact a { color: var(--green); text-decoration: none; }
+        h2 { text-align: center; color: var(--p); margin: 5px 0; font-size: 1.3em; }
+        .g { margin-bottom: 12px; }
+        label { display: block; margin-bottom: 4px; font-weight: 600; font-size: 0.8em; color: #444; }
+        input[type="number"], input[type="date"], select { width: 100%; padding: 10px; border: 2px solid #edf2f4; border-radius: 10px; font-size: 15px; box-sizing: border-box; outline: none; }
+        .rc { margin-top: 20px; padding: 15px; background: var(--p); color: white; border-radius: 15px; text-align: center; }
+        .pv { font-size: 1.8em; font-weight: bold; color: var(--green); }
+        .row { display: flex; gap: 8px; } .row > div { flex: 1; }
+        .extra-costs { background: #f9f9f9; padding: 10px; border-radius: 10px; border: 1px dashed #ccc; margin-top: 10px; }
+        .extra-item { display: flex; align-items: center; gap: 5px; margin-bottom: 5px; }
+        .extra-item input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
+        #devCorner { position: fixed; bottom: 0; left: 0; width: 60px; height: 60px; z-index: 9999; }
+        #admP { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #fff; z-index: 10000; overflow-y: auto; padding: 20px; box-sizing: border-box; }
+        .adm-section { border: 1px solid #ddd; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+        .adm-section h4 { margin: 0 0 10px 0; color: var(--accent); border-bottom: 1px solid #eee; }
+        .stat-line { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: 0.95em; border-bottom: 1px dashed #444; padding-bottom: 3px; }
+        .save-btn { width: 100%; padding: 15px; background: #27ae60; color: white; border: none; border-radius: 10px; font-size: 1.1em; cursor: pointer; }
+    </style>
+</head>
+<body oncontextmenu="return false;">
+
+<div id="app">
+    <div class="c">
+        <div class="top-contact">العتيق للبرمجيات: <a href="tel:0954917521">0954917521</a></div>
+        <h2>حاسبة التسعير المطورة</h2>
+        <div class="g"><label>سعر الصرف اليوم ($)</label><input type="number" id="i1" value="13000" oninput="_do()"></div>
+        <div class="row">
+            <div class="g"><label>الطول (سم)</label><input type="number" id="i2" oninput="_do()"></div>
+            <div class="g"><label>العرض (سم)</label><input type="number" id="i3" oninput="_do()"></div>
+        </div>
+        <div class="row">
+            <div class="g"><label>المادة</label><select id="i4" onchange="_do()">
+                <option value="w">ورق أبيض/شفاف</option>
+                <option value="c">ورق ملون</option>
+                <option value="r">ريبان</option>
+                <option value="s1">ساتان 1"</option>
+                <option value="s05">ساتان 0.5"</option>
+            </select></div>
+            <div class="g"><label>الحراري</label><select id="i5" onchange="_do()">
+                <option value="b">أساسي</option>
+                <option value="o">غير ذلك</option>
+                <option value="d">دبل (×2)</option>
+                <option value="dx">دبل مع إضافي (×3)</option>
+                <option value="n">بدون</option>
+            </select></div>
+        </div>
+        <div class="row">
+            <div class="g"><label>كليشات</label><input type="number" id="i6" value="1" oninput="_do()"></div>
+            <div class="g"><label>قالب (صافي)</label><input type="number" id="i7" value="0" oninput="_do()"></div>
+        </div>
+        <div class="extra-costs">
+            <div class="extra-item"><input type="checkbox" id="e1" onchange="_do()"> <span>طلس</span><input type="number" id="v1" placeholder="0" oninput="_do()"></div>
+            <div class="extra-item"><input type="checkbox" id="e2" onchange="_do()"> <span>بلص</span><input type="number" id="v2" placeholder="0" oninput="_do()"></div>
+            <div class="extra-item"><input type="checkbox" id="e3" onchange="_do()"> <span>لون إضافي</span><input type="number" id="v3" placeholder="0" oninput="_do()"></div>
+            <div class="extra-item"><input type="checkbox" id="e4" onchange="_do()"> <span>لونين إضافيين</span><input type="number" id="v4" placeholder="0" oninput="_do()"></div>
+        </div>
+        <div class="row" style="background:#fff9e6; padding:8px; border-radius:10px; margin-top:10px;">
+            <div class="g"><label>بكرات</label><input type="number" id="i8" value="1" oninput="_do()"></div>
+            <div class="g"><label>خصم بكرة</label><input type="number" id="i9" value="0" oninput="_do()"></div>
+        </div>
+        <div class="rc"><div class="pv" id="out">0 ل.س</div></div>
+    </div>
+</div>
+
+<div id="devCorner"></div>
+<div id="admP">
+    <h3>إدارة المطور 🛠️ <button onclick="saveAdm()" style="float:left; background:#c0392b; color:white; border:none; padding:5px 10px; border-radius:5px;">إغلاق</button></h3>
+    
+    <div class="adm-section" style="background: #2c3e50; color: white;">
+        <h4>كشف الأرباح والصافي 💰</h4>
+        <div id="liveStats">بانتظار المدخلات...</div>
+    </div>
+
+    <div class="adm-section">
+        <h4>صلاحية البرنامج</h4>
+        <label>تاريخ الانتهاء:</label>
+        <input type="date" id="expInp" value="2026-05-01" onchange="checkLock()">
+    </div>
+
+    <div class="adm-section">
+        <h4>إعدادات الكليشة</h4>
+        <div class="row">
+            <div><small>سعر سم²:</small><input type="number" id="sC" value="791.44"></div>
+            <div><small>ربح كليشة %:</small><input type="number" id="sCT" value="10"></div>
+        </div>
+    </div>
+
+    <div class="adm-section">
+        <h4>مربح الورق ($)</h4>
+        <div class="row">
+            <div><small>إلى 7.9:</small><input type="number" id="m1" value="1"></div>
+            <div><small>إلى 10.9:</small><input type="number" id="m2" value="1.5"></div>
+            <div><small>إلى 14:</small><input type="number" id="m3" value="2.5"></div>
+        </div>
+    </div>
+
+    <div class="adm-section">
+        <h4>الساتان والريبان</h4>
+        <div class="row">
+            <div><small>تكلفة 1":</small><input type="number" id="s1_c" value="6500"></div>
+            <div><small>مربح 1":</small><input type="number" id="s1_p" value="11500"></div>
+        </div>
+        <div class="row">
+            <div><small>تكلفة 0.5":</small><input type="number" id="s05_c" value="3500"></div>
+            <div><small>مربح 0.5":</small><input type="number" id="s05_p" value="10500"></div>
+        </div>
+        <div style="margin-top:10px;"><small>مربح الريبان:</small><input type="number" id="ribP" value="13000"></div>
+    </div>
+    <button class="save-btn" onclick="saveAdm()">حفظ واعتماد التعديلات</button>
+</div>
+
+<script>
+    // 1. نظام الحماية وقفل الصلاحية
+    function checkLock() {
+        const expiry = new Date(document.getElementById('expInp').value);
+        if(new Date() > expiry) {
+            document.body.innerHTML = "<h1 style='text-align:center; margin-top:100px;'>انتهت الصلاحية 🛑<br>يرجى التواصل مع العتيق للبرمجيات</h1>";
+            window.stop();
+        } else {
+            document.body.style.display = "block";
+        }
+    }
+    checkLock();
+
+    // 2. حماية Debugger الفولاذية ضد فحص العناصر
+    let _K = 1;
+    setInterval(function(){
+        let s = new Date(); debugger; 
+        if(new Date() - s > 100) { _K = 0; document.body.innerHTML = "<h1 style='text-align:center; margin-top:100px;'>SYSTEM LOCKED 🛡️</h1>"; }
+    }, 500);
+
+    // 3. الدخول للمطور (5 ثواني في الزاوية السفلى اليسرى)
+    let t;
+    const dc = document.getElementById('devCorner');
+    dc.onmousedown = dc.ontouchstart = () => t = setTimeout(() => document.getElementById('admP').style.display='block', 5000);
+    dc.onmouseup = dc.ontouchend = () => clearTimeout(t);
+
+    function saveAdm() { document.getElementById('admP').style.display='none'; _do(); }
+
+    function _do() {
+        const rate = parseFloat(document.getElementById('i1').value) || 0;
+        const L = parseFloat(document.getElementById('i2').value) || 0;
+        const W = parseFloat(document.getElementById('i3').value) || 0;
+        const rolls = parseFloat(document.getElementById('i8').value) || 1;
+        const type = document.getElementById('i4').value;
+        const area = L * W;
+        const maxDim = Math.max(L, W);
+
+        if (rate === 0) return;
+
+        let netMat = 0, netProfit = 0, thermal = 0;
+
+        // حساب الخامة والربح الديناميكي
+        if (type === 'w' || type === 'c') {
+            netMat = (area * 18 * (type === 'w' ? 2.2 : 3.2) * rate / 1000) * rolls;
+            let f = (maxDim <= 7.9 ? parseFloat(document.getElementById('m1').value) : (maxDim <= 10.9 ? parseFloat(document.getElementById('m2').value) : parseFloat(document.getElementById('m3').value)));
+            netProfit = (f * rate) * rolls;
+        } else if (type === 'r') {
+            netMat = (area * 0.45 * rate / 10) * rolls;
+            netProfit = parseFloat(document.getElementById('ribP').value) * rolls;
+        } else if (type.startsWith('s')) {
+            netMat = (type === 's1' ? parseFloat(document.getElementById('s1_c').value) : parseFloat(document.getElementById('s05_c').value)) * rolls;
+            netProfit = (type === 's1' ? parseFloat(document.getElementById('s1_p').value) : parseFloat(document.getElementById('s05_p').value)) * rolls;
+        }
+
+        // حساب الحراري المتعدد
+        const hType = document.getElementById('i5').value;
+        if (hType !== 'n' && !type.startsWith('s')) {
+            let mult = (hType === 'd' ? 2 : (hType === 'dx' ? 3 : 1));
+            let tUSD = (hType === 'o' ? 5 : 8.5);
+            thermal = (area * 25 * tUSD * rate / 10000) * mult * rolls;
+        }
+
+        // الكليشة الديناميكية (صافي وربح)
+        let cNet = 0;
+        if (area > 0) {
+            if (maxDim <= 1) cNet = 3000;
+            else if (maxDim <= 2) cNet = 5000;
+            else if (maxDim <= 3.5) cNet = 15000;
+            else if (maxDim <= 4) cNet = 20000;
+            else if (maxDim <= 5) cNet = 25000;
+            else if (maxDim <= 6) cNet = 30000;
+            else if (area <= 46.75) cNet = 37000;
+            else cNet = area * parseFloat(document.getElementById('sC').value);
+        }
+        const cQty = (parseFloat(document.getElementById('i6').value)||0);
+        const cTax = cNet * (parseFloat(document.getElementById('sCT').value)/100);
+        const cFinal = (cNet + cTax) * cQty;
+
+        let ext = 0;
+        for(let i=1; i<=4; i++) if(document.getElementById('e'+i).checked) ext += (parseFloat(document.getElementById('v'+i).value)||0);
+        
+        const final = netMat + thermal + netProfit + cFinal + (parseFloat(document.getElementById('i7').value)||0) + (ext * rolls) - (parseFloat(document.getElementById('i9').value)||0)*rolls;
+        document.getElementById('out').innerText = Math.round(final * _K).toLocaleString() + ' ل.س';
+
+        // عرض الأرباح مع إضافة "صافي الكليشة" المطلوب
+        document.getElementById('liveStats').innerHTML = `
+            <div class="stat-line" style="font-size:1.1em; border-bottom:2px solid var(--green);"><span>إجمالي الربح الصافي:</span> <b style="color:var(--green)">${Math.round(netProfit + (cTax * cQty)).toLocaleString()} ل.س</b></div>
+            <div class="stat-line"><span>صافي الخامة:</span> <b>${Math.round(netMat).toLocaleString()}</b></div>
+            <div class="stat-line"><span>صافي الحراري:</span> <b>${Math.round(thermal).toLocaleString()}</b></div>
+            <div class="stat-line"><span>مربح البكرات:</span> <b>${Math.round(netProfit).toLocaleString()}</b></div>
+            <hr>
+            <div class="stat-line"><span>صافي الكليشة (التكلفة):</span> <b>${Math.round(cNet * cQty).toLocaleString()}</b></div>
+            <div class="stat-line" style="color:#e67e22"><span>ربح الكليشة الصافي:</span> <b>${Math.round(cTax * cQty).toLocaleString()}</b></div>
+        `;
+    }
+</script>
+</body>
+</html>
